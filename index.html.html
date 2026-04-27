@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Access</title>
+</head>
+<body>
+  <h1>Camera Access Demo</h1>
+  <video id="camera" autoplay playsinline></video>
+
+  <script>
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        document.getElementById('camera').srcObject = stream;
+      } catch (err) {
+        console.error("Camera access denied or unavailable:", err);
+        alert("Please allow camera access in your browser settings.");
+      }
+    }
+    startCamera();
+  </script>
+</body>
+</html>
